@@ -57,10 +57,12 @@ while (i < n) {
       d >= 48 && d <= 57 &&
       e >= 48 && e <= 57
     ) {
-      const va = a >= 97 ? a - 87 : a - 55;
-      const vb = b >= 97 ? b - 87 : b - 55;
-      c0 = a >= 97 ? a - 32 : a;
-      c1 = b >= 97 ? b - 32 : b;
+      const la = a >= 97;
+      const lb = b >= 97;
+      const va = la ? a - 87 : a - 55;
+      const vb = lb ? b - 87 : b - 55;
+      c0 = la ? a - 32 : a;
+      c1 = lb ? b - 32 : b;
       ccOk = true;
       head = (va * 100 + vb) * 100 + (d - 48) * 10 + (e - 48);
       pos = 4;
@@ -170,8 +172,9 @@ while (i < n) {
       while (i < n && buf[i] !== 10) i++;
       if (i < n) i++;
     } else if (pos >= 15) {
-      // Append the first four characters (6 decimal digits) to the body.
-      valid = ((rem % 97) * 1000000 + head) % 97 === 1;
+      // Append the first four characters (6 decimal digits) to the body;
+      // 10^6 mod 97 = 27, so the shift folds into a small multiplier.
+      valid = ((rem % 97) * 27 + head) % 97 === 1;
     }
   }
 
